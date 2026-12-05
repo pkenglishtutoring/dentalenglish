@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental English Studio | A2–B1 ESL for Brazilian Dentists</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dental: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes eq-bounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      animation: eq-bounce 0.7s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-dental-100 selection:text-dental-900">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation & Learner Profile Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+        
+        <!-- Brand & Welcome -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-dental-500 to-sky-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <!-- Tooth SVG Icon -->
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5c-2.2 0-3.8-1-5.5-1C4.2 3.5 3 5.3 3 8c0 3.3 1.5 5.4 2.3 8.1.6 2 1.2 4.4 2.6 4.4 1.2 0 1.7-2 2.4-4.2.4-1.2 1-1.8 1.7-1.8s1.3.6 1.7 1.8c.7 2.2 1.2 4.2 2.4 4.2 1.4 0 2-2.4 2.6-4.4.8-2.7 2.3-4.8 2.3-8.1 0-2.7-1.2-4.5-3.5-4.5-1.7 0-3.3 1-5.5 1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Dental English Studio</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-dental-100 text-dental-800 border border-dental-200">
+                CEFR A2–B1
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+                🇧🇷 → 🌎 Clinical Practice
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Welcome, Doctor! Practical English for treating international patients with confidence.
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Learner Toggles & Speed Control -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-slate-100/80 p-2 rounded-2xl border border-slate-200/80">
+          <!-- Portuguese Toggle -->
+          <button id="toggle-pt-btn" onclick="togglePortuguese()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 shadow-sm border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            <span id="pt-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>PT Translations: <strong id="pt-status">ON</strong></span>
+          </button>
+
+          <!-- Pronunciation Tips Toggle -->
+          <button id="toggle-tips-btn" onclick="toggleTips()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 shadow-sm border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            <span id="tips-indicator" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span>BR Phonetics & Traps: <strong id="tips-status">ON</strong></span>
+          </button>
+
+          <!-- Cheat Sheet Counter Button -->
+          <button onclick="switchTab('cheatsheet')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dental-600 text-white shadow-sm hover:bg-dental-700 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <span>My Cheat Sheet</span>
+            <span id="cheatsheet-badge" class="ml-0.5 px-1.5 py-0.2 bg-white text-dental-700 rounded-full text-xs font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lifelike Neural Voice Studio Bar -->
+      <div class="mb-3 p-3 rounded-2xl bg-gradient-to-r from-sky-50 via-dental-50/70 to-indigo-50/60 border border-sky-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-sky-200 shadow-xs">
+            <span class="text-sm">🎙️</span>
+            <span class="text-xs font-bold text-slate-800">Neural Voice Studio</span>
+            <span id="voice-quality-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Detecting...</span>
+          </div>
+
+          <!-- Tutor Voice / Accent Selector -->
+          <div class="flex items-center gap-1.5">
+            <label for="voice-preset-select" class="text-xs font-semibold text-slate-600 hidden sm:inline">Tutor Voice:</label>
+            <select id="voice-preset-select" onchange="onVoicePresetChange(this.value)" class="text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-dental-500 max-w-[250px] sm:max-w-xs cursor-pointer">
+              <option value="auto-us-f">🇺🇸 Auto Best Neural (US Female)</option>
+              <option value="auto-us-m">🇺🇸 Auto Best Neural (US Male)</option>
+              <option value="auto-uk">🇬🇧 Auto Best Neural (UK British)</option>
+              <option value="auto-au">🇦🇺 Auto Best Neural (AU Australian)</option>
+            </select>
+          </div>
+
+          <!-- Human Prosody Toggle -->
+          <button id="toggle-prosody-btn" onclick="toggleProsody()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer" title="Adds natural human breath pauses between clauses and subtle intonation">
+            <span id="prosody-dot" class="w-2 h-2 rounded-full bg-dental-500"></span>
+            <span>Human Breath & Intonation: <strong id="prosody-status">ON</strong></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span id="active-voice-name" class="text-[11px] font-medium text-slate-500 truncate max-w-[190px] sm:max-w-[230px]">Loading voices...</span>
+          <button onclick="testSelectedVoice()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-xs flex items-center gap-1.5 transition cursor-pointer shrink-0">
+            <span>▶ Test Voice</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-2 pb-3 pt-1" aria-label="Main Sections">
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="nav-tab active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-dental-600 text-white shadow-sm">
+          <span>🦷</span>
+          <span>1. Vocabulary & Phonetics</span>
+        </button>
+        <button onclick="switchTab('phrases')" id="tab-phrases" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100">
+          <span>💬</span>
+          <span>2. Appointment Phrasebook</span>
+        </button>
+        <button onclick="switchTab('listening')" id="tab-listening" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100">
+          <span>🎧</span>
+          <span>3. Listening Scenarios</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100">
+          <span>🩺</span>
+          <span>4. Roleplay Quiz</span>
+        </button>
+        <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100">
+          <span>📋</span>
+          <span>Saved Cheat Sheet</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Web Speech API Compatibility Banner (hidden unless unsupported) -->
+    <div id="speech-warning" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-center gap-3">
+      <span class="text-xl">⚠️</span>
+      <div>
+        <strong>Audio Note:</strong> Your browser has limited support for Web Speech synthesis. You can still read all phonetics, transcripts, and translations normally!
+      </div>
+    </div>
+
+    <!-- Basic Local Voice Tip Banner (shown only if no Neural/Online/Google voices are detected) -->
+    <div id="neural-voice-tip" class="hidden mb-6 p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="text-lg">✨</span>
+        <div>
+          <strong>Pro Tip for Ultra-Realistic AI Voices:</strong> Your current browser only exposes basic offline system voices. Opening this page in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong> automatically unlocks free <em>Natural / Online Neural</em> voices (like Aria, Jenny, Guy, and Sonia), while our Human Breath & Intonation engine is active now to smooth out phrasing.
+        </div>
+      </div>
+      <button onclick="document.getElementById('neural-voice-tip').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-800 text-xs font-semibold hover:bg-sky-100 self-end sm:self-center cursor-pointer shrink-0">
+        Got it
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: USEFUL VOCABULARY FLASHCARDS & GLOSSARY        -->
+    <!-- ========================================================= -->
+    <section id="section-vocab" class="space-y-6">
+      
+      <!-- Brazilian Pronunciation Traps Spotlight Banner -->
+      <div class="br-tip-block bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-amber-200/90 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🇧🇷</span>
+            <div>
+              <h2 class="text-base font-bold text-amber-950">Brazilian Dentist Pronunciation & False Friend Traps</h2>
+              <p class="text-xs text-amber-800">Click any word below to hear the native English pronunciation and avoid common Portuguese transfer errors.</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-200/70 text-amber-900 self-start">High-Priority Alert</span>
+        </div>
+        <div id="traps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Category Filter & Search Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="vocab-category-filters">
+          <button onclick="filterVocab('all')" data-cat="all" class="vocab-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dental-600 text-white shadow-sm transition cursor-pointer">
+            All Terms (20)
+          </button>
+          <button onclick="filterVocab('anatomy')" data-cat="anatomy" class="vocab-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            🦷 Anatomy & Conditions
+          </button>
+          <button onclick="filterVocab('symptoms')" data-cat="symptoms" class="vocab-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            ⚡ Symptoms & Pain
+          </button>
+          <button onclick="filterVocab('procedures')" data-cat="procedures" class="vocab-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            💉 Tools & Procedures
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input type="text" id="vocab-search" oninput="renderVocab()" placeholder="Search English or Português..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-dental-500 focus:border-dental-500 bg-slate-50" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Vocabulary Cards Grid -->
+      <div id="vocab-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: KEY SENTENCES FOR PATIENT APPOINTMENTS         -->
+    <!-- ========================================================= -->
+    <section id="section-phrases" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Chronological Appointment Phrasebook</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Step-by-step chairside sentences from greeting to aftercare. Listen at 1.0x or 0.75x speed, or save phrases to your Cheat Sheet.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterStage('all')" data-stage="all" class="stage-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white cursor-pointer">All Stages</button>
+          <button onclick="filterStage('1')" data-stage="1" class="stage-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">1. Greeting & History</button>
+          <button onclick="filterStage('2')" data-stage="2" class="stage-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">2. Checking Pain</button>
+          <button onclick="filterStage('3')" data-stage="3" class="stage-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">3. Exam & Procedure</button>
+          <button onclick="filterStage('4')" data-stage="4" class="stage-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">4. Diagnosis & Aftercare</button>
+        </div>
+      </div>
+
+      <div id="phrases-container" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: INTERACTIVE LISTENING PRACTICE                 -->
+    <!-- ========================================================= -->
+    <section id="section-listening" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">International Patient Listening Lab</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Train your ear for American, British, and Australian patients. Try listening <strong>without</strong> the transcript first!</p>
+          </div>
+          <!-- Scenario Selector Tabs -->
+          <div class="flex flex-wrap gap-2" id="scenario-selector">
+            <button onclick="selectScenario(0)" id="scen-btn-0" class="scen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dental-600 text-white shadow-sm cursor-pointer">
+              🇺🇸 Scenario 1: Tourist Toothache
+            </button>
+            <button onclick="selectScenario(1)" id="scen-btn-1" class="scen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              🇬🇧 Scenario 2: Expat Sensitivity
+            </button>
+            <button onclick="selectScenario(2)" id="scen-btn-2" class="scen-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              🇦🇺 Scenario 3: Chipped Tooth
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Listening Player & Questions -->
+      <div id="listening-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Audio Player & Transcript (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <span id="scen-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 mb-1">American English • Emergency Visit</span>
+                <h3 id="scen-title" class="text-lg font-bold text-slate-900">Scenario Title</h3>
+              </div>
+              <span id="scen-level" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Level A2–B1</span>
+            </div>
+
+            <!-- Audio Control Bar -->
+            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-dental-50 to-sky-50 border border-dental-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button id="play-dialogue-btn" onclick="playScenarioDialogue()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-dental-600 hover:bg-dental-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span id="play-dialogue-label">Play Dialogue</span>
+                </button>
+                <button onclick="stopSpeech()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-sm transition cursor-pointer" title="Stop Audio">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <!-- Speed Control for Listening -->
+              <div class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-medium text-slate-500 mr-1">Speed:</span>
+                <button onclick="setListeningSpeed(0.75)" id="speed-075" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">0.75x (A2)</button>
+                <button onclick="setListeningSpeed(1.0)" id="speed-100" class="speed-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white cursor-pointer">1.0x (B1)</button>
+              </div>
+            </div>
+
+            <!-- Active Line Indicator with Animated Waveform -->
+            <div id="now-speaking-bar" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-dental-600 text-white text-xs font-semibold flex items-center justify-between gap-3 shadow-xs">
+              <div class="flex items-center gap-2.5">
+                <div class="flex items-end gap-0.5 h-4 text-white" aria-hidden="true">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+                <span id="now-speaking-text">Speaking...</span>
+              </div>
+              <span id="now-speaking-voice-tag" class="px-2 py-0.5 rounded-md bg-white/20 text-[11px] font-medium">Neural Voice</span>
+            </div>
+
+            <!-- Transcript Toggle & Box -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Dialogue Transcript</span>
+                <button onclick="toggleTranscript()" id="toggle-transcript-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                  <span id="transcript-eye">👁️</span>
+                  <span id="transcript-btn-text">Show Transcript</span>
+                </button>
+              </div>
+
+              <!-- Hidden Placeholder State -->
+              <div id="transcript-hidden-box" class="p-8 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 text-center space-y-2">
+                <div class="text-3xl">🎧</div>
+                <p class="text-sm font-semibold text-slate-700">Transcript Hidden for Listening Practice</p>
+                <p class="text-xs text-slate-500 max-w-md mx-auto">Click <strong>"Play Dialogue"</strong> above and try to answer the comprehension questions on the right before revealing the text.</p>
+              </div>
+
+              <!-- Revealed Dialogue Lines -->
+              <div id="transcript-content" class="hidden space-y-3 max-h-96 overflow-y-auto pr-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>💡 Tip: Click any individual line in the transcript to replay just that sentence.</span>
+          </div>
+        </div>
+
+        <!-- Right: Comprehension Questions (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">Comprehension Check</h3>
+            <span id="scen-score-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-dental-50 text-dental-700 border border-dental-200">0 / 3 Answered</span>
+          </div>
+          <div id="scen-questions" class="space-y-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: QUICK ROLEPLAY / SELF-CHECK QUIZ               -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="hidden space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Chairside Roleplay & Clinical Vocabulary Quiz</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Read or listen to what an international patient says and choose the best clinical response or term.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-dental-50 border border-dental-200 text-dental-900 text-sm font-bold">
+            Score: <span id="quiz-score">0</span> / <span id="quiz-total">6</span>
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: MY SAVED CHEAT SHEET                           -->
+    <!-- ========================================================= -->
+    <section id="section-cheatsheet" class="hidden space-y-6">
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">My Chairside Cheat Sheet</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Your bookmarked sentences for quick review before an appointment with a foreign patient.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyAllCheatSheet()" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-dental-600 hover:bg-dental-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+            <span>📋 Copy All to Clipboard</span>
+          </button>
+          <button onclick="clearCheatSheet()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <div id="cheatsheet-list" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-200 text-center text-xs text-slate-500">
+    <p>Dental English Studio • Built for Brazilian Dental Professionals (CEFR A2–B1) • Uses Web Speech API for browser-native audio.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------
+    // 1. STATE MANAGEMENT
+    // -----------------------------
+    const state = {
+      activeTab: 'vocab',
+      showPt: true,
+      showTips: true,
+      humanProsody: true,
+      selectedVoicePreset: 'auto-us-f',
+      vocabCategory: 'all',
+      phraseStage: 'all',
+      currentScenario: 0,
+      listeningSpeed: 1.0,
+      showTranscript: false,
+      isPlayingDialogue: false,
+      dialogueAbort: false,
+      speechSessionId: 0,
+      savedPhrases: JSON.parse(localStorage.getItem('dental_esl_saved') || '[]'),
+      scenarioAnswers: {}, // { "0-0": optionIdx }
+      quizAnswers: {}      // { 0: optionIdx }
+    };
+
+    // -----------------------------
+    // 2. CURRICULUM DATA
+    // -----------------------------
+
+    // Brazilian Pronunciation Traps & False Friends
+    const pronunciationTraps = [
+      {
+        term: "Toothache",
+        phonetic: "/ˈtuːθ.eɪk/ → TÚF-eik",
+        pt: "Dor de dente",
+        trap: "Ends in '-ache' (pronounced 'eik', NOT 'atch'). Keep the 'th' soft!"
+      },
+      {
+        term: "Gums",
+        phonetic: "/ɡʌmz/ → GÂMZ",
+        pt: "Gengiva",
+        trap: "False friend alert! Brazilians often say 'gingiva'. Patients always say 'gums'."
+      },
+      {
+        term: "Anesthesia",
+        phonetic: "/ˌæn.əsˈθiː.ʒə/ → a-nês-THÍ-jâ",
+        pt: "Anestesia",
+        trap: "Stress is on 'THÍ', not 'si'. Also called 'numbing' with patients."
+      },
+      {
+        term: "Wisdom tooth",
+        phonetic: "/ˈwɪz.dəm tuːθ/ → UÍZ-dâm túf",
+        pt: "Dente do siso",
+        trap: "Do not translate literally as 'judgment tooth'. Say 'wisdom tooth'."
+      },
+      {
+        term: "Root canal",
+        phonetic: "/ruːt kəˈnæl/ → RÚT kâ-NÉL",
+        pt: "Tratamento de canal",
+        trap: "Notice the order: 'root' comes first, and 'canal' stresses the 2nd syllable."
+      },
+      {
+        term: "Sensitive",
+        phonetic: "/ˈsen.sə.tɪv/ → SÊN-sâ-tiv",
+        pt: "Sensível",
+        trap: "False friend! 'Sensible' means 'sensato'. For teeth, always use 'sensitive'."
+      }
+    ];
+
+    // Categorized Dental Vocabulary (20 items)
+    const vocabularyData = [
+      // Anatomy & Conditions
+      {
+        id: 'v1',
+        category: 'anatomy',
+        term: 'Cavity (Tooth decay)',
+        phonetic: '/ˈkæv.ə.ti/ • KÉ-vâ-ti',
+        pt: 'Cárie',
+        example: 'You have a small cavity on your lower right molar.',
+        tip: 'Patients rarely say "caries". Always use "cavity" in conversation.'
+      },
+      {
+        id: 'v2',
+        category: 'anatomy',
+        term: 'Tartar & Plaque',
+        phonetic: '/ˈtɑːr.tər/ & /plæk/ • TÁR-târ & PLÉK',
+        pt: 'Tártaro e placa bacteriana',
+        example: 'We need to remove the tartar buildup near your gums.',
+        tip: '"Plaque" sounds like "plék" (not "plá-ki").'
+      },
+      {
+        id: 'v3',
+        category: 'anatomy',
+        term: 'Enamel',
+        phonetic: '/ɪˈnæm.əl/ • i-NÉ-mâl',
+        pt: 'Esmalte do dente',
+        example: 'Acidic drinks can wear down your tooth enamel.',
+        tip: 'Stress is on the second syllable: i-NÉ-mâl.'
+      },
+      {
+        id: 'v4',
+        category: 'anatomy',
+        term: 'Gums',
+        phonetic: '/ɡʌmz/ • GÂMZ',
+        pt: 'Gengiva',
+        example: 'Your gums look a little red and inflamed today.',
+        tip: 'Always plural ("gums") when talking about the mouth.'
+      },
+      {
+        id: 'v5',
+        category: 'anatomy',
+        term: 'Wisdom tooth',
+        phonetic: '/ˈwɪz.dəm tuːθ/ • UÍZ-dâm túf',
+        pt: 'Dente do siso',
+        example: 'Your upper wisdom tooth is pushing against the other teeth.',
+        tip: 'Plural: "wisdom teeth" (/tiːθ/).'
+      },
+      {
+        id: 'v6',
+        category: 'anatomy',
+        term: 'Chipped tooth',
+        phonetic: '/tʃɪpt tuːθ/ • TCHIPT túf',
+        pt: 'Dente lascado / quebrado na ponta',
+        example: 'I can smooth and repair this chipped tooth with resin.',
+        tip: 'The "-ed" in "chipped" sounds like a crisp "T" (/tʃɪpt/).'
+      },
+      {
+        id: 'v7',
+        category: 'anatomy',
+        term: 'Abscess',
+        phonetic: '/ˈæb.ses/ • ÉB-sés',
+        pt: 'Abscesso (infecção com pus)',
+        example: 'The X-ray shows an abscess at the root of the tooth.',
+        tip: 'Stress on the first syllable: ÉB-ses.'
+      },
+
+      // Symptoms & Pain
+      {
+        id: 'v8',
+        category: 'symptoms',
+        term: 'Throbbing pain',
+        phonetic: '/ˈθrɒb.ɪŋ peɪn/ • THRÓ-bin pein',
+        pt: 'Dor latejante / pulsando',
+        example: 'Is it a constant, throbbing pain that keeps you awake?',
+        tip: 'Very common patient description for pulpitis or infection.'
+      },
+      {
+        id: 'v9',
+        category: 'symptoms',
+        term: 'Sharp pain',
+        phonetic: '/ʃɑːrp peɪn/ • SHÁRP pein',
+        pt: 'Dor aguda / pontada',
+        example: 'Do you feel a sharp pain when you bite down?',
+        tip: 'Opposite of "dull ache" (dor leve/contínua).'
+      },
+      {
+        id: 'v10',
+        category: 'symptoms',
+        term: 'Sensitivity to hot and cold',
+        phonetic: '/ˌsen.səˈtɪv.ə.ti/ • sên-sâ-TÍ-vâ-ti',
+        pt: 'Sensibilidade ao quente e frio',
+        example: 'Sensitivity to cold water is common after a deep filling.',
+        tip: 'Never say "sensibility" — use "sensitivity".'
+      },
+      {
+        id: 'v11',
+        category: 'symptoms',
+        term: 'Swelling / Swollen',
+        phonetic: '/ˈswel.ɪŋ/ • SUÉ-lin',
+        pt: 'Inchaço / Inchado',
+        example: 'When did you first notice the swelling on your cheek?',
+        tip: '"Swelling" = noun (o inchaço). "Swollen" = adjective (inchado).'
+      },
+      {
+        id: 'v12',
+        category: 'symptoms',
+        term: 'Bleeding gums',
+        phonetic: '/ˈbliː.dɪŋ ɡʌmz/ • BLÍ-din gâmz',
+        pt: 'Sangramento na gengiva',
+        example: 'Do you notice bleeding gums when you brush or floss?',
+        tip: 'Pronounce "ee" long like "BLÍ-din".'
+      },
+
+      // Tools & Procedures
+      {
+        id: 'v13',
+        category: 'procedures',
+        term: 'X-ray',
+        phonetic: '/ˈeks.reɪ/ • ÉKS-rei',
+        pt: 'Raio-X / Radiografia',
+        example: 'Let’s take a quick X-ray to check under the filling.',
+        tip: 'Verb & noun: "take an X-ray" (tirar um raio-X).'
+      },
+      {
+        id: 'v14',
+        category: 'procedures',
+        term: 'Filling',
+        phonetic: '/ˈfɪl.ɪŋ/ • FÍ-lin',
+        pt: 'Restauração / Obturação',
+        example: 'Your old silver filling is loose and needs to be replaced.',
+        tip: 'Patients say "filling" (white/composite filling), not "restoration".'
+      },
+      {
+        id: 'v15',
+        category: 'procedures',
+        term: 'Root canal',
+        phonetic: '/ruːt kəˈnæl/ • RÚT kâ-NÉL',
+        pt: 'Tratamento de canal',
+        example: 'Because the nerve is infected, you will need a root canal.',
+        tip: 'Short for "root canal therapy".'
+      },
+      {
+        id: 'v16',
+        category: 'procedures',
+        term: 'Extraction (Pull a tooth)',
+        phonetic: '/ɪkˈstræk.ʃən/ • ik-STRÉK-shân',
+        pt: 'Extração dentária',
+        example: 'The tooth cannot be saved, so I recommend an extraction.',
+        tip: 'Informal patient phrasing: "pull the tooth out".'
+      },
+      {
+        id: 'v17',
+        category: 'procedures',
+        term: 'Scaling & Cleaning',
+        phonetic: '/ˈskeɪ.lɪŋ/ • SKÊI-lin',
+        pt: 'Raspagem e limpeza (profilaxia)',
+        example: 'Today we will do a deep cleaning and scaling to remove tartar.',
+        tip: 'Patients usually ask for a "dental cleaning" or "hygiene visit".'
+      },
+      {
+        id: 'v18',
+        category: 'procedures',
+        term: 'Local anesthesia',
+        phonetic: '/ˈloʊ.kəl ˌæn.əsˈθiː.ʒə/ • LÔU-kâl a-nês-THÍ-jâ',
+        pt: 'Anestesia local',
+        example: 'I will apply local anesthesia so you won’t feel any pain.',
+        tip: 'You can also say: "I am going to numb the area."'
+      },
+      {
+        id: 'v19',
+        category: 'procedures',
+        term: 'Crown',
+        phonetic: '/kraʊn/ • KRÁUN',
+        pt: 'Coroa dentária (prótese)',
+        example: 'After the root canal, we will place a porcelain crown to protect it.',
+        tip: 'Rhymes with "down" and "town".'
+      },
+      {
+        id: 'v20',
+        category: 'procedures',
+        term: 'Numbing gel',
+        phonetic: '/ˈnʌm.ɪŋ dʒel/ • NÂ-min djél',
+        pt: 'Anestésico tópico (pomada)',
+        example: 'First, I’ll put some numbing gel on your gum before the injection.',
+        tip: 'The "b" in "numbing" is silent! Pronounce "NÂ-min".'
+      }
+    ];
+
+    // Appointment Phrasebook Data
+    const phrasebookStages = [
+      {
+        stage: '1',
+        title: 'Stage 1: Greeting & Medical History (Anamnese)',
+        subtitle: 'Build rapport, confirm allergies, and understand why the patient came today.',
+        color: 'sky',
+        phrases: [
+          {
+            id: 'p1',
+            en: 'Hello! Welcome to our clinic. What brings you in today?',
+            pt: 'Olá! Bem-vindo(a) à nossa clínica. O que traz você aqui hoje?',
+            tip: '"What brings you in today?" is the most natural greeting in English clinics.'
+          },
+          {
+            id: 'p2',
+            en: 'Have you had any allergies to medication or local anesthesia?',
+            pt: 'Você já teve alguma alergia a medicamentos ou anestesia local?',
+            tip: 'Clear yes/no question for safety before any procedure.'
+          },
+          {
+            id: 'p3',
+            en: 'Are you currently taking any prescription medications or blood thinners?',
+            pt: 'Você está tomando algum medicamento controlado ou anticoagulante no momento?',
+            tip: '"Blood thinners" = anticoagulantes (ex: Aspirina, Warfarina).'
+          },
+          {
+            id: 'p4',
+            en: 'When was your last dental check-up and cleaning?',
+            pt: 'Quando foi seu último check-up e limpeza dental?',
+            tip: 'Pronounce "check-up" smoothly together: TCHÉ-kâp.'
+          }
+        ]
+      },
+      {
+        stage: '2',
+        title: 'Stage 2: Checking Symptoms & Pain',
+        subtitle: 'Locate the problem and measure intensity and triggers.',
+        color: 'amber',
+        phrases: [
+          {
+            id: 'p5',
+            en: 'Where exactly does it hurt? Can you point to the tooth?',
+            pt: 'Onde exatamente dói? Você pode apontar para o dente?',
+            tip: 'Using "point to the tooth" helps even if the patient has limited vocabulary.'
+          },
+          {
+            id: 'p6',
+            en: 'On a scale from 1 to 10, how strong is the pain right now?',
+            pt: 'Em uma escala de 1 a 10, quão forte está a dor agora?',
+            tip: 'Universal pain scale question understood worldwide.'
+          },
+          {
+            id: 'p7',
+            en: 'Does it hurt when you bite down or drink something cold?',
+            pt: 'Dói quando você morde ou bebe algo gelado?',
+            tip: '"Bite down" = morder / fechar os dentes.'
+          },
+          {
+            id: 'p8',
+            en: 'How long have you been experiencing this sensitivity?',
+            pt: 'Há quanto tempo você está sentindo essa sensibilidade?',
+            tip: 'Great B1 structure ("How long have you been...").'
+          }
+        ]
+      },
+      {
+        stage: '3',
+        title: 'Stage 3: During the Exam & Procedure',
+        subtitle: 'Reassure the patient and give clear chairside instructions.',
+        color: 'dental',
+        phrases: [
+          {
+            id: 'p9',
+            en: 'Please lean back and open wide for me.',
+            pt: 'Por favor, encoste-se para trás e abra bem a boca para mim.',
+            tip: '"Open wide" = abra bem (não diga "open big").'
+          },
+          {
+            id: 'p10',
+            en: 'You will feel a little pinch from the anesthesia, then it will go numb.',
+            pt: 'Você vai sentir uma pequena picadinha da anestesia, depois vai ficar dormente.',
+            tip: '"A little pinch" sounds much friendlier and less scary than "needle" or "shot"!'
+          },
+          {
+            id: 'p11',
+            en: 'Raise your left hand if you feel any discomfort or need a break.',
+            pt: 'Levante a mão esquerda se sentir qualquer desconforto ou precisar de uma pausa.',
+            tip: 'Gives the patient control and builds immediate trust.'
+          },
+          {
+            id: 'p12',
+            en: 'Please close slightly, rinse with water, and spit into the bowl.',
+            pt: 'Por favor, feche um pouco, enxágue com água e cuspa na cuba.',
+            tip: '"Rinse and spit" = enxaguar e cuspir.'
+          },
+          {
+            id: 'p13',
+            en: 'Bite down gently on this blue paper and tap your teeth together.',
+            pt: 'Morda suavemente neste papel azul e bata os dentes juntos.',
+            tip: 'Used when checking occlusion / bite alignment with articulating paper.'
+          }
+        ]
+      },
+      {
+        stage: '4',
+        title: 'Stage 4: Diagnosis & Aftercare Instructions',
+        subtitle: 'Explain the treatment clearly and give post-visit care instructions.',
+        color: 'indigo',
+        phrases: [
+          {
+            id: 'p14',
+            en: 'You have a small cavity on your upper right molar. We can fix it today.',
+            pt: 'Você tem uma pequena cárie no seu molar superior direito. Podemos resolver hoje.',
+            tip: 'Keep diagnoses simple and reassuring.'
+          },
+          {
+            id: 'p15',
+            en: 'Avoid eating on this side for two hours until the numbness wears off.',
+            pt: 'Evite comer deste lado por duas horas até a anestesia passar.',
+            tip: '"Wears off" = passar o efeito (da anestesia ou remédio).'
+          },
+          {
+            id: 'p16',
+            en: 'Avoid very hot drinks, hard foods, and smoking for the next 24 hours.',
+            pt: 'Evite bebidas muito quentes, alimentos duros e fumar nas próximas 24 horas.',
+            tip: 'Essential post-extraction or post-filling instruction.'
+          },
+          {
+            id: 'p17',
+            en: 'If you have mild soreness later, you can take ibuprofen or paracetamol.',
+            pt: 'Se tiver um leve desconforto mais tarde, você pode tomar ibuprofeno ou paracetamol.',
+            tip: 'Note: Americans call paracetamol "acetaminophen" or "Tylenol".'
+          }
+        ]
+      }
+    ];
+
+    // Interactive Listening Scenarios (3 International Accents / Contexts)
+    const listeningScenarios = [
+      {
+        id: 0,
+        badge: '🇺🇸 American Tourist • Urgent Care',
+        title: 'Scenario 1: Sudden Toothache on Vacation',
+        level: 'CEFR A2–B1',
+        accentHint: 'US English',
+        dialogue: [
+          { speaker: 'Dentist', text: 'Good morning, Mike! Welcome to our clinic. What brings you in today?' },
+          { speaker: 'Patient (US)', text: 'Hi Doctor. I am visiting Brazil from Chicago, and I woke up with a terrible toothache on my bottom left side.' },
+          { speaker: 'Dentist', text: 'I am sorry to hear that. On a scale from 1 to 10, how strong is the pain? And does it hurt when you drink something cold?' },
+          { speaker: 'Patient (US)', text: 'It is about an 8 out of 10. It is a throbbing pain, and cold water makes it feel like a sharp electric shock.' },
+          { speaker: 'Dentist', text: 'Okay, let’s take a quick X-ray first. Do you have any allergies to medication or local anesthesia?' },
+          { speaker: 'Patient (US)', text: 'No allergies at all. Please help me so I can enjoy the rest of my trip!' }
+        ],
+        questions: [
+          {
+            q: '1. Where is the patient feeling pain?',
+            options: [
+              'Upper right wisdom tooth',
+              'Bottom left side',
+              'Front teeth only'
+            ],
+            correct: 1,
+            explanation: 'Mike says: "I woke up with a terrible toothache on my bottom left side."'
+          },
+          {
+            q: '2. How does the patient describe his pain?',
+            options: [
+              'Mild sensitivity (2/10) only when eating sweets',
+              'Throbbing pain (8/10) with sharp pain from cold water',
+              'Bleeding gums without any pain'
+            ],
+            correct: 1,
+            explanation: 'He rates it 8/10, calls it a "throbbing pain", and says cold water causes a sharp shock.'
+          },
+          {
+            q: '3. What is the dentist’s first clinical step?',
+            options: [
+              'Extract the tooth immediately',
+              'Prescribe antibiotics and send him home',
+              'Take a quick X-ray and check for allergies'
+            ],
+            correct: 2,
+            explanation: 'The dentist says: "Let’s take a quick X-ray first" and asks about allergies.'
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: '🇬🇧 British Expat • Routine Hygiene',
+        title: 'Scenario 2: Cleaning & Gum Sensitivity',
+        level: 'CEFR A2–B1',
+        accentHint: 'UK English',
+        dialogue: [
+          { speaker: 'Dentist', text: 'Hello Sarah! Thanks for coming in. When was your last dental check-up?' },
+          { speaker: 'Patient (UK)', text: 'Hello! It has been over a year since I moved here from London. I would like a routine cleaning, please.' },
+          { speaker: 'Dentist', text: 'Of course. Have you noticed any sensitivity or bleeding gums when you brush?' },
+          { speaker: 'Patient (UK)', text: 'Actually, yes. My gums bleed a bit when I floss, and my upper teeth are quite sensitive to cold drinks.' },
+          { speaker: 'Dentist', text: 'That is very common when there is tartar buildup. Today we will do a gentle scaling and polish your enamel.' },
+          { speaker: 'Patient (UK)', text: 'Brilliant! Just let me know if I need to rinse.' }
+        ],
+        questions: [
+          {
+            q: '1. Why did Sarah visit the dental clinic?',
+            options: [
+              'She broke a crown while eating',
+              'She wants a routine cleaning after more than a year',
+              'She needs a wisdom tooth extraction'
+            ],
+            correct: 1,
+            explanation: 'Sarah says it has been over a year since London and she wants a routine cleaning.'
+          },
+          {
+            q: '2. What two symptoms does Sarah mention?',
+            options: [
+              'Swollen cheek and fever',
+              'Bleeding gums when flossing and sensitivity to cold drinks',
+              'Throbbing pain at night'
+            ],
+            correct: 1,
+            explanation: 'She mentions her gums bleed when flossing and her upper teeth are sensitive to cold drinks.'
+          },
+          {
+            q: '3. What treatment does the dentist recommend today?',
+            options: [
+              'A root canal and crown',
+              'Gentle scaling and polishing the enamel',
+              'Taking painkillers for one week'
+            ],
+            correct: 1,
+            explanation: 'The dentist explains there is tartar buildup and recommends a gentle scaling and polish.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: '🇦🇺 Australian Traveler • Minor Trauma',
+        title: 'Scenario 3: Chipped Front Tooth',
+        level: 'CEFR B1',
+        accentHint: 'AU English',
+        dialogue: [
+          { speaker: 'Dentist', text: 'Hi Liam, take a seat! What happened to your tooth?' },
+          { speaker: 'Patient (AU)', text: 'G’day Doctor. I was surfing this morning and accidentally hit my mouth on my surfboard. I chipped my upper front tooth.' },
+          { speaker: 'Dentist', text: 'Let’s have a look. Open wide for me, please. Does it hurt when I touch it with air?' },
+          { speaker: 'Patient (AU)', text: 'No worries, it doesn’t really hurt, it just feels very sharp on my tongue.' },
+          { speaker: 'Dentist', text: 'Good news—the nerve is completely safe. I can rebuild the chipped corner with a white composite filling in 30 minutes.' },
+          { speaker: 'Patient (AU)', text: 'That is a huge relief! Do I need anesthesia for that?' },
+          { speaker: 'Dentist', text: 'Since it is shallow and painless, we don’t even need local anesthesia. Just raise your left hand if you feel any discomfort.' }
+        ],
+        questions: [
+          {
+            q: '1. How did Liam chip his tooth?',
+            options: [
+              'Biting on a hard olive pit',
+              'Hitting his mouth on his surfboard',
+              'Falling off a bicycle'
+            ],
+            correct: 1,
+            explanation: 'Liam explains he hit his mouth on his surfboard while surfing in the morning.'
+          },
+          {
+            q: '2. How does the tooth feel to Liam right now?',
+            options: [
+              'It hurts terribly (10/10)',
+              'It doesn’t hurt, it just feels sharp on his tongue',
+              'It is completely loose'
+            ],
+            correct: 1,
+            explanation: 'He says "it doesn’t really hurt, it just feels very sharp on my tongue."'
+          },
+          {
+            q: '3. Why does the dentist say local anesthesia is NOT necessary?',
+            options: [
+              'Because the clinic ran out of anesthesia',
+              'Because the chip is shallow and painless, and the nerve is safe',
+              'Because the patient is allergic to numbing gel'
+            ],
+            correct: 1,
+            explanation: 'The dentist confirms the nerve is safe and the chip is shallow and painless.'
+          }
+        ]
+      }
+    ];
+
+    // Roleplay & Vocabulary Self-Check Quiz
+    const quizQuestions = [
+      {
+        id: 0,
+        patientQuote: 'Patient: "Doctor, my gengiva bleeds every morning when I brush!"',
+        question: 'Which English word should you use in your clinical notes and reply?',
+        options: ['Gums', 'Enamel', 'Crown'],
+        correct: 0,
+        feedback: 'Correct! "Gengiva" in everyday English is always "gums" (e.g., "bleeding gums").'
+      },
+      {
+        id: 1,
+        patientQuote: 'You are about to apply local anesthesia and want to warn the patient gently.',
+        question: 'What is the most reassuring A2–B1 sentence to say?',
+        options: [
+          'I will put a big needle in your mouth now.',
+          'You will feel a little pinch, and then the area will go numb.',
+          'Open big and do not move your head.'
+        ],
+        correct: 1,
+        feedback: 'Great! "A little pinch" + "go numb" calms anxious patients effectively.'
+      },
+      {
+        id: 2,
+        patientQuote: 'Patient: "My teeth are very sensible when I drink ice water."',
+        question: 'Which correction or natural term matches what the patient means?',
+        options: [
+          'Sensitive to cold',
+          'Throbbing abscess',
+          'Wisdom extraction'
+        ],
+        correct: 0,
+        feedback: 'Spot on! "Sensible" is a false friend; for teeth reacting to temperature, use "sensitive".'
+      },
+      {
+        id: 3,
+        patientQuote: 'You just finished a filling using local anesthesia.',
+        question: 'Which aftercare instruction prevents the patient from biting their lip or cheek?',
+        options: [
+          'Rinse and spit immediately.',
+          'Avoid eating on this side for two hours until the numbness wears off.',
+          'Bite down hard on the blue paper.'
+        ],
+        correct: 1,
+        feedback: 'Exactly! "Until the numbness wears off" tells them to wait until the anesthesia fades.'
+      },
+      {
+        id: 4,
+        patientQuote: 'Patient: "I have a deep infection in the nerve of my molar. Can you save the tooth?"',
+        question: 'Which procedure saves an infected tooth without extracting it?',
+        options: [
+          'Scaling and polishing',
+          'Root canal',
+          'Numbing gel'
+        ],
+        correct: 1,
+        feedback: 'Correct! A "root canal" treats the infected nerve/pulp so you don’t have to pull the tooth.'
+      },
+      {
+        id: 5,
+        patientQuote: 'During a procedure, you want the patient to know they can stop you anytime.',
+        question: 'Which chairside sentence is best?',
+        options: [
+          'Raise your left hand if you feel any discomfort or need a break.',
+          'What brings you in today?',
+          'When was your last check-up?'
+        ],
+        correct: 0,
+        feedback: 'Perfect! Raising the left hand is the international dental signal for pausing treatment.'
+      }
+    ];
+
+    // -----------------------------
+    // 3. LIFELIKE NEURAL VOICE & PROSODY ENGINE
+    // -----------------------------
+    const synth = window.speechSynthesis;
+    let availableVoices = [];
+    let rankedEnglishVoices = [];
+
+    // Score voices so Natural/Neural/Online/Enhanced/Google/Siri voices always beat robotic local voices
+    function scoreVoiceQuality(voice) {
+      const name = (voice.name || '').toLowerCase();
+      const lang = (voice.lang || '').toLowerCase();
+      if (!lang.startsWith('en')) return -1000;
+
+      let score = 0;
+      if (name.includes('natural')) score += 120;
+      if (name.includes('online')) score += 100;
+      if (name.includes('neural')) score += 100;
+      if (name.includes('aria') || name.includes('jenny') || name.includes('guy') || name.includes('sonia') || name.includes('ryan') || name.includes('natasha') || name.includes('libby') || name.includes('william')) score += 90;
+      if (name.includes('google')) score += 75;
+      if (name.includes('siri') || name.includes('enhanced') || name.includes('premium')) score += 70;
+      if (name.includes('samantha') || name.includes('daniel') || name.includes('karen') || name.includes('moira') || name.includes('ava') || name.includes('allison')) score += 55;
+      if (!voice.localService) score += 35; // Cloud-backed voices are far more lifelike
+      if (name.includes('espeak') || name.includes('festival') || name.includes('android')) score -= 40;
+      return score;
+    }
+
+    function isFemaleVoiceName(name) {
+      const n = name.toLowerCase();
+      return ['female', 'aria', 'jenny', 'samantha', 'sonia', 'libby', 'natasha', 'karen', 'victoria', 'zira', 'hazel', 'susan', 'ava', 'allison', 'moira', 'fiona', 'tessa', 'google us english', 'google uk english female'].some(k => n.includes(k));
+    }
+
+    function isMaleVoiceName(name) {
+      const n = name.toLowerCase();
+      return ['male', 'guy', 'ryan', 'daniel', 'william', 'david', 'mark', 'george', 'james', 'arthur', 'oliver', 'lee', 'google uk english male'].some(k => n.includes(k));
+    }
+
+    function loadVoices() {
+      if (!synth) return;
+      availableVoices = synth.getVoices();
+      rankedEnglishVoices = availableVoices
+        .filter(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+        .map(v => ({ voice: v, score: scoreVoiceQuality(v) }))
+        .sort((a, b) => b.score - a.score);
+
+      updateVoiceStudioUI();
+    }
+
+    function updateVoiceStudioUI() {
+      const badge = document.getElementById('voice-quality-badge');
+      const select = document.getElementById('voice-preset-select');
+      const tipBanner = document.getElementById('neural-voice-tip');
+      if (!badge || !select) return;
+
+      const bestScore = rankedEnglishVoices.length ? rankedEnglishVoices[0].score : 0;
+      if (bestScore >= 70) {
+        badge.textContent = 'HD Neural Active';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        if (tipBanner) tipBanner.classList.add('hidden');
+      } else if (rankedEnglishVoices.length > 0) {
+        badge.textContent = 'Enhanced Prosody';
+        badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+        if (tipBanner) tipBanner.classList.remove('hidden');
+      } else {
+        badge.textContent = 'Standard';
+      }
+
+      // Populate individual high-ranking voices in dropdown after the 4 smart presets
+      const currentVal = state.selectedVoicePreset;
+      const topVoices = rankedEnglishVoices.slice(0, 12);
+      const individualOptions = topVoices.map(({ voice, score }) => {
+        const tag = score >= 70 ? '✨ ' : '';
+        return `<option value="voice:${voice.name}">${tag}${voice.name} (${voice.lang})</option>`;
+      }).join('');
+
+      select.innerHTML = `
+        <optgroup label="Smart Neural Presets">
+          <option value="auto-us-f">🇺🇸 Natural American (Female Tutor)</option>
+          <option value="auto-us-m">🇺🇸 Natural American (Male Tutor)</option>
+          <option value="auto-uk">🇬🇧 Natural British (UK English)</option>
+          <option value="auto-au">🇦🇺 Natural Australian (AU English)</option>
+        </optgroup>
+        ${topVoices.length ? `<optgroup label="Detected System / Cloud Voices">${individualOptions}</optgroup>` : ''}
+      `;
+      select.value = currentVal;
+
+      const resolved = resolveVoiceForRole('TUTOR');
+      const nameLabel = document.getElementById('active-voice-name');
+      if (nameLabel) {
+        nameLabel.textContent = resolved ? `Active: ${resolved.name}` : 'Default Browser Voice';
+      }
+    }
+
+    function onVoicePresetChange(val) {
+      state.selectedVoicePreset = val;
+      const resolved = resolveVoiceForRole('TUTOR');
+      const nameLabel = document.getElementById('active-voice-name');
+      if (nameLabel && resolved) {
+        nameLabel.textContent = `Active: ${resolved.name}`;
+      }
+      testSelectedVoice();
+    }
+
+    function toggleProsody() {
+      state.humanProsody = !state.humanProsody;
+      document.getElementById('prosody-status').textContent = state.humanProsody ? 'ON' : 'OFF';
+      document.getElementById('prosody-dot').className = `w-2 h-2 rounded-full ${state.humanProsody ? 'bg-dental-500' : 'bg-slate-300'}`;
+      showToast(state.humanProsody ? 'Human Breath & Intonation enabled!' : 'Standard continuous reading enabled.', 'info');
+    }
+
+    function testSelectedVoice() {
+      speakText(
+        "Hello Doctor! Welcome to Dental English Studio. Let's practice natural, confident English for your international patients.",
+        1.0,
+        'TUTOR'
+      );
+    }
+
+    // Resolves the most lifelike voice for either the user's chosen tutor preset or a specific patient role
+    function resolveVoiceForRole(role = 'TUTOR') {
+      if (!rankedEnglishVoices.length && synth) {
+        const freshVoices = synth.getVoices();
+        if (freshVoices && freshVoices.length) {
+          rankedEnglishVoices = freshVoices
+            .filter(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+            .map(v => ({ voice: v, score: scoreVoiceQuality(v) }))
+            .sort((a, b) => b.score - a.score);
+        }
+      }
+      if (!rankedEnglishVoices.length) return null;
+
+      // If user explicitly picked a specific voice and we are in Tutor mode
+      if (role === 'TUTOR' && state.selectedVoicePreset.startsWith('voice:')) {
+        const targetName = state.selectedVoicePreset.replace('voice:', '');
+        const exact = rankedEnglishVoices.find(item => item.voice.name === targetName);
+        if (exact) return exact.voice;
+      }
+
+      const preset = role === 'TUTOR' ? state.selectedVoicePreset : role;
+      const all = rankedEnglishVoices.map(r => r.voice);
+
+      if (preset === 'auto-uk' || preset === 'UK') {
+        return all.find(v => v.lang.toLowerCase().includes('gb') || v.name.toLowerCase().includes('uk') || v.name.toLowerCase().includes('british')) || all[0];
+      }
+      if (preset === 'auto-au' || preset === 'AU') {
+        return all.find(v => v.lang.toLowerCase().includes('au') || v.name.toLowerCase().includes('australian')) || all[0];
+      }
+      if (preset === 'auto-us-m' || preset === 'US_MALE') {
+        const usMales = all.filter(v => (v.lang.toLowerCase().includes('us') || v.lang.toLowerCase().startsWith('en')) && isMaleVoiceName(v.name));
+        if (usMales.length) return usMales[0];
+      }
+      if (preset === 'DENTIST') {
+        // Pick a distinct high-quality voice for the Dentist in dialogues so Dentist and Patient sound like two different people
+        const tutorVoice = resolveVoiceForRole('TUTOR');
+        const alternative = all.find(v => v.name !== (tutorVoice && tutorVoice.name) && (v.lang.toLowerCase().includes('us') || v.lang.toLowerCase().includes('gb')));
+        return alternative || tutorVoice || all[0];
+      }
+
+      // Default: Best US Female / Neutral Neural voice
+      const usFemales = all.filter(v => v.lang.toLowerCase().includes('us') && isFemaleVoiceName(v.name));
+      if (usFemales.length) return usFemales[0];
+
+      return all.find(v => v.lang.toLowerCase().includes('us')) || all[0];
+    }
+
+    if (synth) {
+      loadVoices();
+      if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = loadVoices;
+      }
+    } else {
+      document.getElementById('speech-warning').classList.remove('hidden');
+    }
+
+    // Breaks long sentences into natural human breath clauses (commas, dashes, sentence boundaries)
+    function splitIntoHumanClauses(text) {
+      if (!state.humanProsody) return [text];
+      // Split after punctuation followed by space while keeping punctuation attached
+      const rawParts = text
+        .replace(/—/g, ', ')
+        .split(/(?<=[.?!,;:])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return rawParts.length ? rawParts : [text];
+    }
+
+    function speakText(text, rate = 1.0, role = 'TUTOR', basePitch = 1.0, onEndCallback = null) {
+      if (!synth) {
+        showToast('Speech synthesis is not supported in this browser.', 'warning');
+        return;
+      }
+      synth.cancel();
+      const sessionId = ++state.speechSessionId;
+      const voice = resolveVoiceForRole(role);
+      const clauses = splitIntoHumanClauses(text);
+      let idx = 0;
+
+      function speakClause() {
+        if (sessionId !== state.speechSessionId || idx >= clauses.length) {
+          if (sessionId === state.speechSessionId && onEndCallback) onEndCallback();
+          return;
+        }
+
+        const clause = clauses[idx];
+        const utterance = new SpeechSynthesisUtterance(clause);
+        if (voice) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        } else {
+          utterance.lang = role === 'UK' ? 'en-GB' : role === 'AU' ? 'en-AU' : 'en-US';
+        }
+
+        // Subtle human prosody: questions rise slightly at the end; statements vary gently
+        let prosodyPitch = basePitch;
+        let prosodyRate = rate;
+        if (state.humanProsody) {
+          if (clause.endsWith('?')) {
+            prosodyPitch = Math.min(1.15, basePitch + 0.04);
+          } else if (clause.endsWith('!')) {
+            prosodyPitch = Math.min(1.15, basePitch + 0.03);
+            prosodyRate = Math.min(1.25, rate * 1.02);
+          } else if (idx === clauses.length - 1) {
+            prosodyPitch = Math.max(0.85, basePitch - 0.02);
+          }
+        }
+
+        utterance.rate = prosodyRate;
+        utterance.pitch = prosodyPitch;
+
+        // Calculate natural micro-pause between clauses (shorter after comma, slightly longer after period)
+        const pauseMs = !state.humanProsody ? 0 : (clause.endsWith(',') ? 140 : 240);
+
+        utterance.onend = () => {
+          idx++;
+          if (idx < clauses.length) {
+            setTimeout(speakClause, pauseMs);
+          } else if (sessionId === state.speechSessionId && onEndCallback) {
+            onEndCallback();
+          }
+        };
+
+        utterance.onerror = () => {
+          idx++;
+          speakClause();
+        };
+
+        synth.speak(utterance);
+      }
+
+      speakClause();
+    }
+
+    function stopSpeech() {
+      state.speechSessionId++;
+      state.dialogueAbort = true;
+      state.isPlayingDialogue = false;
+      if (synth) synth.cancel();
+      document.getElementById('now-speaking-bar').classList.add('hidden');
+      document.getElementById('play-dialogue-label').textContent = 'Play Dialogue';
+      // Remove active highlights on transcript lines
+      document.querySelectorAll('.dialogue-line').forEach(el => {
+        el.classList.remove('ring-2', 'ring-dental-500', 'bg-dental-50', 'shadow-sm');
+      });
+    }
+
+    // -----------------------------
+    // 4. UI TOGGLES & NAVIGATION
+    // -----------------------------
+    function switchTab(tabName) {
+      stopSpeech();
+      state.activeTab = tabName;
+
+      // Update Tab Buttons
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-dental-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-dental-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+      }
+
+      // Show/Hide Sections
+      ['vocab', 'phrases', 'listening', 'quiz', 'cheatsheet'].forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        if (sec === tabName) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'cheatsheet') renderCheatSheet();
+    }
+
+    function togglePortuguese() {
+      state.showPt = !state.showPt;
+      document.getElementById('pt-status').textContent = state.showPt ? 'ON' : 'OFF';
+      document.getElementById('pt-indicator').className = `w-2.5 h-2.5 rounded-full ${state.showPt ? 'bg-emerald-500' : 'bg-slate-300'}`;
+      renderAll();
+    }
+
+    function toggleTips() {
+      state.showTips = !state.showTips;
+      document.getElementById('tips-status').textContent = state.showTips ? 'ON' : 'OFF';
+      document.getElementById('tips-indicator').className = `w-2.5 h-2.5 rounded-full ${state.showTips ? 'bg-amber-500' : 'bg-slate-300'}`;
+      renderAll();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-slate-900 text-white' : 'bg-amber-600 text-white';
+      toast.className = `${bg} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${type === 'success' ? '✅' : 'ℹ️'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // -----------------------------
+    // 5. RENDER SECTION 1: VOCABULARY
+    // -----------------------------
+    function renderTraps() {
+      const banner = document.querySelector('.br-tip-block');
+      if (!state.showTips) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+
+      const grid = document.getElementById('traps-grid');
+      grid.innerHTML = pronunciationTraps.map(item => `
+        <div class="bg-white/95 rounded-xl p-3.5 border border-amber-200/80 flex flex-col justify-between gap-2 hover:shadow-sm transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900 text-sm">${item.term}</span>
+              <button onclick="speakText('${item.term.replace(/'/g, "\\'")}', 0.85)" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-1 cursor-pointer transition" title="Listen">
+                <span>🔊</span><span>Hear</span>
+              </button>
+            </div>
+            <div class="text-xs font-mono text-dental-700 mt-0.5">${item.phonetic}</div>
+            ${state.showPt ? `<div class="text-xs font-medium text-slate-500 mt-0.5">🇧🇷 ${item.pt}</div>` : ''}
+          </div>
+          <p class="text-xs text-slate-700 bg-amber-50/80 p-2 rounded-lg border border-amber-100 leading-relaxed">
+            💡 ${item.trap}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function filterVocab(cat) {
+      state.vocabCategory = cat;
+      document.querySelectorAll('.vocab-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-dental-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-dental-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const query = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const filtered = vocabularyData.filter(v => {
+        const matchesCat = state.vocabCategory === 'all' || v.category === state.vocabCategory;
+        const matchesSearch = !query ||
+          v.term.toLowerCase().includes(query) ||
+          v.pt.toLowerCase().includes(query) ||
+          v.example.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      const catLabels = {
+        anatomy: { label: 'Anatomy & Condition', style: 'bg-sky-50 text-sky-700 border-sky-200' },
+        symptoms: { label: 'Symptom & Pain', style: 'bg-rose-50 text-rose-700 border-rose-200' },
+        procedures: { label: 'Tool & Procedure', style: 'bg-dental-50 text-dental-700 border-dental-200' }
+      };
+
+      const grid = document.getElementById('vocab-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">No vocabulary terms match your search. Try another keyword!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const badge = catLabels[item.category];
+        const safeTerm = item.term.replace(/'/g, "\\'");
+        const safeEx = item.example.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.style}">${badge.label}</span>
+                <div class="flex items-center gap-1">
+                  <button onclick="speakText('${safeTerm}', 1.0)" class="px-2.5 py-1 rounded-lg bg-dental-50 hover:bg-dental-100 text-dental-800 border border-dental-200 text-xs font-semibold flex items-center gap-1 cursor-pointer transition" title="Listen at 1.0x speed">
+                    <span>🔊</span><span>1.0x</span>
+                  </button>
+                  <button onclick="speakText('${safeTerm}', 0.72)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition" title="Listen slowly (0.75x)">
+                    🐢 0.75x
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900">${item.term}</h3>
+              <p class="text-xs font-mono text-dental-700 mt-0.5">${item.phonetic}</p>
+
+              ${state.showPt ? `
+                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                  <span>🇧🇷</span><span>${item.pt}</span>
+                </div>
+              ` : ''}
+
+              <!-- Example Sentence -->
+              <div class="mt-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chairside Example</span>
+                  <button onclick="speakText('${safeEx}', 0.95)" class="text-xs font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1 cursor-pointer">
+                    <span>▶ Listen sentence</span>
+                  </button>
+                </div>
+                <p class="text-sm text-slate-800 leading-snug">“${item.example}”</p>
+              </div>
+            </div>
+
+            ${state.showTips ? `
+              <div class="text-xs text-amber-900 bg-amber-50/90 border border-amber-200/70 rounded-xl p-2.5 flex items-start gap-2">
+                <span class="shrink-0">🇧🇷💡</span>
+                <span>${item.tip}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------
+    // 6. RENDER SECTION 2: PHRASEBOOK
+    // -----------------------------
+    function filterStage(stage) {
+      state.phraseStage = stage;
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        if (btn.dataset.stage === stage) {
+          btn.classList.add('bg-sky-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-sky-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+      renderPhrases();
+    }
+
+    function toggleSavePhrase(phraseId) {
+      const idx = state.savedPhrases.indexOf(phraseId);
+      if (idx === -1) {
+        state.savedPhrases.push(phraseId);
+        showToast('Saved to My Cheat Sheet!');
+      } else {
+        state.savedPhrases.splice(idx, 1);
+        showToast('Removed from Cheat Sheet.', 'info');
+      }
+      localStorage.setItem('dental_esl_saved', JSON.stringify(state.savedPhrases));
+      updateCheatSheetBadge();
+      renderPhrases();
+      if (state.activeTab === 'cheatsheet') renderCheatSheet();
+    }
+
+    function updateCheatSheetBadge() {
+      document.getElementById('cheatsheet-badge').textContent = state.savedPhrases.length;
+    }
+
+    function renderPhrases() {
+      const container = document.getElementById('phrases-container');
+      const stagesToRender = phrasebookStages.filter(s => state.phraseStage === 'all' || s.stage === state.phraseStage);
+
+      container.innerHTML = stagesToRender.map(stage => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-gradient-to-r from-slate-50 to-sky-50/60 border-b border-slate-200">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${stage.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600">${stage.subtitle}</p>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${stage.phrases.map(p => {
+              const isSaved = state.savedPhrases.includes(p.id);
+              const safeEn = p.en.replace(/'/g, "\\'");
+              return `
+                <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1.5 flex-1">
+                    <p class="text-base font-semibold text-slate-900 leading-snug">“${p.en}”</p>
+                    ${state.showPt ? `<p class="text-xs sm:text-sm text-slate-600">🇧🇷 ${p.pt}</p>` : ''}
+                    ${state.showTips ? `<p class="text-xs text-dental-800 bg-dental-50/80 inline-block px-2.5 py-1 rounded-lg border border-dental-100 mt-1">💡 ${p.tip}</p>` : ''}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="speakText('${safeEn}', 1.0)" class="px-3 py-2 rounded-xl bg-dental-600 hover:bg-dental-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition">
+                      <span>🔊</span><span>Normal (1.0x)</span>
+                    </button>
+                    <button onclick="speakText('${safeEn}', 0.72)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-1 cursor-pointer transition">
+                      <span>🐢</span><span>Slow (0.75x)</span>
+                    </button>
+                    <button onclick="toggleSavePhrase('${p.id}')" class="px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                      <span>${isSaved ? '★ Saved' : '☆ Save'}</span>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------
+    // 7. RENDER SECTION 3: LISTENING LAB
+    // -----------------------------
+    function selectScenario(idx) {
+      stopSpeech();
+      state.currentScenario = idx;
+      state.showTranscript = false;
+
+      document.querySelectorAll('.scen-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('bg-dental-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-dental-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+        }
+      });
+
+      renderListening();
+    }
+
+    function setListeningSpeed(speed) {
+      state.listeningSpeed = speed;
+      const b075 = document.getElementById('speed-075');
+      const b100 = document.getElementById('speed-100');
+      if (speed === 0.75) {
+        b075.classList.add('bg-sky-600', 'text-white');
+        b075.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        b100.classList.remove('bg-sky-600', 'text-white');
+        b100.classList.add('text-slate-600', 'hover:bg-slate-100');
+      } else {
+        b100.classList.add('bg-sky-600', 'text-white');
+        b100.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        b075.classList.remove('bg-sky-600', 'text-white');
+        b075.classList.add('text-slate-600', 'hover:bg-slate-100');
+      }
+    }
+
+    function toggleTranscript() {
+      state.showTranscript = !state.showTranscript;
+      updateTranscriptVisibility();
+    }
+
+    function updateTranscriptVisibility() {
+      const hiddenBox = document.getElementById('transcript-hidden-box');
+      const contentBox = document.getElementById('transcript-content');
+      const btnText = document.getElementById('transcript-btn-text');
+
+      if (state.showTranscript) {
+        hiddenBox.classList.add('hidden');
+        contentBox.classList.remove('hidden');
+        btnText.textContent = 'Hide Transcript';
+      } else {
+        hiddenBox.classList.remove('hidden');
+        contentBox.classList.add('hidden');
+        btnText.textContent = 'Show Transcript';
+      }
+    }
+
+    function playScenarioDialogue() {
+      if (!synth) {
+        showToast('Web Speech audio is unavailable in this browser.', 'warning');
+        return;
+      }
+      stopSpeech();
+      state.dialogueAbort = false;
+      state.isPlayingDialogue = true;
+      document.getElementById('play-dialogue-label').textContent = 'Playing...';
+      document.getElementById('now-speaking-bar').classList.remove('hidden');
+
+      const scen = listeningScenarios[state.currentScenario];
+      let lineIdx = 0;
+
+      function speakNextLine() {
+        if (state.dialogueAbort || lineIdx >= scen.dialogue.length) {
+          stopSpeech();
+          return;
+        }
+
+        const line = scen.dialogue[lineIdx];
+        const isDentist = line.speaker.startsWith('Dentist');
+        const role = isDentist ? 'DENTIST' : (scen.id === 1 ? 'UK' : scen.id === 2 ? 'AU' : 'US_MALE');
+        const basePitch = isDentist ? 1.03 : 0.96;
+        const activeVoice = resolveVoiceForRole(role);
+
+        document.getElementById('now-speaking-text').textContent = `${line.speaker} (${lineIdx + 1}/${scen.dialogue.length})`;
+        const voiceTag = document.getElementById('now-speaking-voice-tag');
+        if (voiceTag && activeVoice) {
+          voiceTag.textContent = activeVoice.name.replace(/Microsoft |Google /g, '');
+        }
+
+        // Highlight active line if transcript is open
+        document.querySelectorAll('.dialogue-line').forEach((el, i) => {
+          if (i === lineIdx) {
+            el.classList.add('ring-2', 'ring-dental-500', 'bg-dental-50', 'shadow-sm');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } else {
+            el.classList.remove('ring-2', 'ring-dental-500', 'bg-dental-50', 'shadow-sm');
+          }
+        });
+
+        speakText(line.text, state.listeningSpeed, role, basePitch, () => {
+          if (state.dialogueAbort) return;
+          lineIdx++;
+          setTimeout(speakNextLine, 380);
+        });
+      }
+
+      speakNextLine();
+    }
+
+    function answerScenarioQuestion(qIdx, optIdx) {
+      const key = `${state.currentScenario}-${qIdx}`;
+      state.scenarioAnswers[key] = optIdx;
+      renderListeningQuestions();
+    }
+
+    function renderListening() {
+      const scen = listeningScenarios[state.currentScenario];
+      document.getElementById('scen-badge').textContent = scen.badge;
+      document.getElementById('scen-title').textContent = scen.title;
+      document.getElementById('scen-level').textContent = scen.level;
+
+      updateTranscriptVisibility();
+
+      // Render Transcript Lines
+      const transcriptEl = document.getElementById('transcript-content');
+      transcriptEl.innerHTML = scen.dialogue.map((line, i) => {
+        const isDentist = line.speaker.startsWith('Dentist');
+        const role = isDentist ? 'DENTIST' : (scen.id === 1 ? 'UK' : scen.id === 2 ? 'AU' : 'US_MALE');
+        const safeText = line.text.replace(/'/g, "\\'");
+        return `
+          <div onclick="speakText('${safeText}', ${state.listeningSpeed}, '${role}', ${isDentist ? 1.03 : 0.96})" class="dialogue-line p-3.5 rounded-xl border transition cursor-pointer ${isDentist ? 'bg-sky-50/60 border-sky-200/80 hover:bg-sky-50' : 'bg-slate-50 border-slate-200 hover:bg-slate-100/80'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold ${isDentist ? 'text-sky-800' : 'text-slate-700'}">${isDentist ? '🩺 ' + line.speaker : '🧑 ' + line.speaker}</span>
+              <span class="text-[11px] text-slate-400 font-medium">🔊 Click to replay</span>
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${line.text}</p>
+          </div>
+        `;
+      }).join('');
+
+      renderListeningQuestions();
+    }
+
+    function renderListeningQuestions() {
+      const scen = listeningScenarios[state.currentScenario];
+      const qContainer = document.getElementById('scen-questions');
+      let answeredCount = 0;
+
+      qContainer.innerHTML = scen.questions.map((item, qIdx) => {
+        const key = `${state.currentScenario}-${qIdx}`;
+        const userChoice = state.scenarioAnswers[key];
+        const hasAnswered = userChoice !== undefined;
+        if (hasAnswered) answeredCount++;
+
+        return `
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5">
+            <p class="text-sm font-bold text-slate-900">${item.q}</p>
+            <div class="space-y-2">
+              ${item.options.map((opt, optIdx) => {
+                let btnClass = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100';
+                let icon = '';
+                if (hasAnswered) {
+                  if (optIdx === item.correct) {
+                    btnClass = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                    icon = '✅ ';
+                  } else if (optIdx === userChoice) {
+                    btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+                    icon = '❌ ';
+                  } else {
+                    btnClass = 'bg-white border-slate-200 text-slate-400';
+                  }
+                }
+                return `
+                  <button onclick="answerScenarioQuestion(${qIdx}, ${optIdx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${btnClass}">
+                    ${icon}${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${hasAnswered ? `
+              <div class="text-xs p-2.5 rounded-lg ${userChoice === item.correct ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-100/80 text-amber-950'}">
+                <strong>${userChoice === item.correct ? 'Great listening!' : 'Review:'}</strong> ${item.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('scen-score-pill').textContent = `${answeredCount} / 3 Answered`;
+    }
+
+    // -----------------------------
+    // 8. RENDER SECTION 4: ROLEPLAY QUIZ
+    // -----------------------------
+    function answerQuiz(qId, optIdx) {
+      state.quizAnswers[qId] = optIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      renderQuiz();
+      showToast('Quiz reset!');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      let score = 0;
+
+      container.innerHTML = quizQuestions.map(item => {
+        const chosen = state.quizAnswers[item.id];
+        const hasAnswered = chosen !== undefined;
+        if (hasAnswered && chosen === item.correct) score++;
+        const safeQuote = item.patientQuote.replace(/'/g, "\\'");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2 bg-sky-50 border border-sky-200/80 p-3.5 rounded-xl">
+                <p class="text-xs sm:text-sm font-medium text-sky-950 italic">${item.patientQuote}</p>
+                <button onclick="speakText('${safeQuote}', 0.95)" class="shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold cursor-pointer">
+                  🔊 Listen
+                </button>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.question}</h3>
+
+              <div class="space-y-2">
+                ${item.options.map((opt, optIdx) => {
+                  let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100';
+                  let mark = '';
+                  if (hasAnswered) {
+                    if (optIdx === item.correct) {
+                      cls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+                      mark = '✅ ';
+                    } else if (optIdx === chosen) {
+                      cls = 'bg-rose-50 border-rose-400 text-rose-950';
+                      mark = '❌ ';
+                    } else {
+                      cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                    }
+                  }
+                  return `
+                    <button onclick="answerQuiz(${item.id}, ${optIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                      ${mark}${opt}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${hasAnswered ? `
+              <div class="p-3 rounded-xl text-xs leading-relaxed ${chosen === item.correct ? 'bg-emerald-100/70 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-950'}">
+                ${item.feedback}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-total').textContent = quizQuestions.length;
+    }
+
+    // -----------------------------
+    // 9. RENDER SECTION 5: CHEAT SHEET
+    // -----------------------------
+    function getAllPhrasesFlat() {
+      return phrasebookStages.flatMap(s => s.phrases.map(p => ({ ...p, stageTitle: s.title })));
+    }
+
+    function renderCheatSheet() {
+      const list = document.getElementById('cheatsheet-list');
+      const allPhrases = getAllPhrasesFlat();
+      const saved = allPhrases.filter(p => state.savedPhrases.includes(p.id));
+
+      if (!saved.length) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl border-2 border-dashed border-slate-200 p-10 text-center space-y-3">
+            <div class="text-4xl">📋</div>
+            <h3 class="text-base font-bold text-slate-800">Your Cheat Sheet is Empty</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">Go to <strong>2. Appointment Phrasebook</strong> and click <strong>"☆ Save"</strong> on any sentences you want to keep handy during patient appointments.</p>
+            <button onclick="switchTab('phrases')" class="mt-2 px-4 py-2 rounded-xl bg-dental-600 text-white text-sm font-semibold hover:bg-dental-700 cursor-pointer">
+              Browse Appointment Phrases
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = saved.map(p => {
+        const safeEn = p.en.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">${p.stageTitle}</span>
+              <p class="text-base font-bold text-slate-900 mt-1.5">“${p.en}”</p>
+              ${state.showPt ? `<p class="text-xs sm:text-sm text-slate-600 mt-0.5">🇧🇷 ${p.pt}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="speakText('${safeEn}', 1.0)" class="px-3 py-2 rounded-xl bg-dental-600 hover:bg-dental-700 text-white text-xs font-semibold cursor-pointer">
+                🔊 Listen
+              </button>
+              <button onclick="copySingleText('${safeEn}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                Copy
+              </button>
+              <button onclick="toggleSavePhrase('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copySingleText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied sentence to clipboard!');
+    }
+
+    function copyAllCheatSheet() {
+      const allPhrases = getAllPhrasesFlat();
+      const saved = allPhrases.filter(p => state.savedPhrases.includes(p.id));
+      if (!saved.length) {
+        showToast('Save some phrases first before copying!', 'warning');
+        return;
+      }
+      const formatted = saved.map((p, i) => `${i + 1}. ${p.en} (${p.pt})`).join('\n');
+      copySingleText(formatted);
+    }
+
+    function clearCheatSheet() {
+      state.savedPhrases = [];
+      localStorage.setItem('dental_esl_saved', '[]');
+      updateCheatSheetBadge();
+      renderCheatSheet();
+      renderPhrases();
+      showToast('Cheat sheet cleared.', 'info');
+    }
+
+    // -----------------------------
+    // 10. INITIALIZATION
+    // -----------------------------
+    function renderAll() {
+      renderTraps();
+      renderVocab();
+      renderPhrases();
+      renderListening();
+      renderQuiz();
+      updateCheatSheetBadge();
+    }
+
+    window.onload = function () {
+      renderAll();
+    };
+  </script>
+</body>
+</html>
